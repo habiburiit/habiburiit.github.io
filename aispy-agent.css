@@ -1,0 +1,5 @@
+/* (A)iSpy insider agent scene. Loaded after ai-anim.css, which stays unchanged. */
+.lab-grid.stacked{grid-template-columns:1fr}
+.agent-canvas{height:auto;aspect-ratio:1080/520}
+.agent-canvas:focus-visible,.lab-btn:focus-visible{outline:2px solid #7fb0ff;outline-offset:2px}
+@media(max-width:760px){.agent-canvas{height:auto;aspect-ratio:380/690}}

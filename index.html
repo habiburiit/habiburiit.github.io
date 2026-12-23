@@ -55,6 +55,7 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 @media(max-width:640px){.award-name{font-size:28px}.award-body{padding:22px}.news-item.featured{padding:16px}}
 </style>
 <link rel="stylesheet" href="ai-anim.css">
+<link rel="stylesheet" href="aispy-agent.css">
 </head>
 <body>
 
@@ -139,8 +140,8 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 <section id="lab" class="reveal">
   <div class="container">
     <h2 class="section-heading">Research <em>in motion</em></h2>
-    <p class="lab-intro">Two small animations of ideas from my papers. Press the buttons to send inputs to the accelerator or to switch the Trojan on.</p>
-    <div class="lab-grid">
+    <p class="lab-intro">Two small animations of ideas from my papers. Press the buttons to send inputs to the accelerator or to choose which attack the insider agent launches.</p>
+    <div class="lab-grid stacked">
 
       <article class="lab-card">
         <span class="lab-tag">Defense · SAMURAI</span>
@@ -157,12 +158,17 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 
       <article class="lab-card">
         <span class="lab-tag">Attack · (A)iSpy</span>
-        <h3 class="lab-title">A parasite inside the runtime</h3>
-        <p class="lab-sub">Registered as an ordinary runtime extension, the Trojan observes tensor state in the graph, then amplifies poisoned gradients so a weak poisoning attack becomes a working backdoor.</p>
-        <canvas class="lab-canvas" id="aispyCanvas" role="img" aria-label="Animation: a computation graph with a parasitic extension tapping its edges; when activated, backward gradients are amplified and the backdoor attack success rate rises from about 0 to 100 percent while clean accuracy is unchanged"></canvas>
+        <h3 class="lab-title">The insider agent</h3>
+        <p class="lab-sub">An attacker ships what looks like an ordinary runtime extension. Inside it is (A)iSpy, an insider agent that watches the tensors in the computation graph and then launches an attack. Pick one.</p>
+        <canvas class="lab-canvas agent-canvas" id="agentCanvas" role="img" aria-label="Animation: a hooded attacker sends a package through a malware scan that raises no alert. A spy in a trench coat steps out inside the victim's ML runtime, inspects the computation graph with a magnifying glass, and then launches the selected attack: backdoor, hyperparameter theft, subpopulation, sabotage or inference hijack. A panel on the side shows the effect on the victim."></canvas>
         <div class="lab-controls">
-          <button class="lab-btn hot" id="aispyToggle" type="button">Activate (A)iSpy</button>
-          <span class="lab-stat" id="aispyStat">state: observe (dormant)</span>
+          <button class="lab-btn" type="button" data-agent-attack>Backdoor</button>
+          <button class="lab-btn" type="button" data-agent-attack>Hyperparameter theft</button>
+          <button class="lab-btn" type="button" data-agent-attack>Subpopulation</button>
+          <button class="lab-btn" type="button" data-agent-attack>Sabotage</button>
+          <button class="lab-btn" type="button" data-agent-attack>Inference hijack</button>
+          <button class="lab-btn" type="button" id="agentPause">Pause</button>
+          <span class="lab-stat" id="agentStat"></span>
         </div>
         <p class="lab-note">Illustration of the concept, not a live measurement.</p>
       </article>
@@ -1032,5 +1038,6 @@ window.addEventListener('scroll', () => {
 </script>
 
 <script src="ai-anim.js" defer></script>
+<script src="aispy-agent.js" defer></script>
 </body>
 </html>
