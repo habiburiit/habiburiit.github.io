@@ -10,7 +10,7 @@
 .lab-tag{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-weight:700}
 .lab-title{font-family:var(--serif);font-size:32px;font-weight:400;line-height:1.05;margin:6px 0 4px}
 .lab-sub{font-size:13px;color:#b6c4dc;margin-bottom:14px}
-.lab-canvas{display:block;width:100%;height:320px;border-radius:14px;background:#060e1f;border:1px solid rgba(255,255,255,.08)}
+.lab-canvas{display:block;width:100%;height:390px;border-radius:14px;background:#060e1f;border:1px solid rgba(255,255,255,.08)}
 .lab-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
 .lab-btn{font-family:var(--sans);font-size:12px;font-weight:800;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);border-radius:9px;padding:9px 13px;cursor:pointer;transition:.2s}
 .lab-btn:hover{background:rgba(255,255,255,.14);transform:translateY(-1px)}
@@ -19,4 +19,4 @@
 .lab-stat{font-family:var(--mono);font-size:10px;color:#9fb0c8;margin-left:auto}
 .lab-note{font-size:11px;color:#8292ad;margin-top:12px}
 @media(max-width:900px){.lab-grid{grid-template-columns:1fr}#lab{padding-top:90px}}
-@media(max-width:640px){.lab-card{padding:16px}.lab-title{font-size:27px}.lab-canvas{height:300px}.lab-stat{margin-left:0;width:100%}}
+@media(max-width:640px){.lab-card{padding:16px}.lab-title{font-size:27px}.lab-canvas{height:370px}.lab-stat{margin-left:0;width:100%}}

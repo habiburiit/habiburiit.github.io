@@ -145,7 +145,7 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
       <article class="lab-card">
         <span class="lab-tag">Defense · SAMURAI</span>
         <h3 class="lab-title">Catching an attack at runtime</h3>
-        <p class="lab-sub">AI Performance Counters watch the accelerator during inference, and the on-chip TANTO engine flags the input when the trace looks abnormal.</p>
+        <p class="lab-sub">An AI Performance Counter (APC) sits on each layer and counts its activity during inference. The on-chip TANTO engine reads all the counters and flags the input when they drift from normal.</p>
         <canvas class="lab-canvas" id="samuraiCanvas" role="img" aria-label="Animation: inputs pass through an AI accelerator while a performance counter trace is monitored; an adversarial input pushes the trace above a threshold and is flagged"></canvas>
         <div class="lab-controls">
           <button class="lab-btn" id="samuraiClean" type="button">Send clean input</button>

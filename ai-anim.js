@@ -110,6 +110,7 @@
   (function () {
     var canvas = document.getElementById('samuraiCanvas'); if (!canvas) return;
     var layers = [5, 7, 7, 4], DUR = 3.4, GAP = 0.7, THR = 0.62;
+    var NOM = [412, 968, 731, 205], ADV = [0.04, 0.17, 0.29, 0.41]; /* illustrative counter values */
     var cur = null, next = null, idle = 0.4, trace = [], acc = 0, count = 0, flagged = 0, verdict = null, vt = 0, sid = 1, interacted = false;
     var stat = document.getElementById('samuraiStat');
     for (var k = 0; k < 220; k++) trace.push(0.28);
@@ -135,7 +136,7 @@
       vt += dt;
       acc += dt; while (acc > 1 / 60) { acc -= 1 / 60; trace.push(level(t) + (Math.random() - 0.5) * 0.03); trace.shift(); }
 
-      var topH = h * 0.56, s = Math.min(small ? 62 : 84, topH - 40), tx = pad, ty = (topH - s) / 2 + 8;
+      var topH = h * 0.46, s = Math.min(small ? 62 : 84, topH - 40), tx = pad, ty = (topH - s) / 2 + 8;
       var prog = cur ? cur.t / DUR : 0, show = cur ? ease(cur.t / 0.35) * (cur.t > DUR ? 1 - ease((cur.t - DUR) / GAP) : 1) : 0;
       /* input tile */
       ctx.font = '700 9px ' + MONO; ctx.fillStyle = C.mute; ctx.textAlign = 'left'; ctx.fillText('INPUT', tx, ty - 8);
@@ -164,8 +165,33 @@
         ctx.fillStyle = (hot ? C.orangeDim : C.blueDim) + (0.18 + 0.8 * a) + ')';
         ctx.beginPath(); ctx.arc(pos[i][j].x, pos[i][j].y, (small ? 3.5 : 4.5) + 2 * a, 0, 6.283); ctx.fill();
       }
+      /* intermediate AI Performance Counters: one per layer, feeding TANTO */
+      var vx = w - pad - vw, vy = ty - 4, vh = s + 8;
+      var cw = Math.min(small ? 38 : 76, (lx1 - lx0) / (layers.length - 1) - 6), apcH = small ? 32 : 38, apcY = topH + 8, midY = apcY + apcH / 2;
+      ctx.textAlign = 'left'; ctx.fillStyle = C.mute; ctx.font = '700 9px ' + MONO;
+      ctx.fillText(small ? 'APCs' : 'APC ARRAY', tx, midY - 2); if (!small) ctx.fillText('(per layer)', tx, midY + 10);
+      var busX = vx + vw / 2, lastX = pos[layers.length - 1][0].x + cw / 2;
+      ctx.strokeStyle = C.white + '0.28)'; ctx.beginPath(); ctx.moveTo(pos[0][0].x + cw / 2, midY); ctx.lineTo(busX, midY); ctx.lineTo(busX, vy + vh + 2); ctx.stroke();
+      ctx.fillStyle = C.white + '0.5)'; ctx.beginPath(); ctx.moveTo(busX, vy + vh + 1); ctx.lineTo(busX - 4, vy + vh + 8); ctx.lineTo(busX + 4, vy + vh + 8); ctx.closePath(); ctx.fill();
+      if (cur && prog > 0.3 && prog < 0.74) {
+        for (i = 0; i < 3; i++) {
+          var q = ((t * 1.1 + i / 3) % 1), len = (busX - lastX) + (midY - vy - vh), dd = q * len;
+          ctx.fillStyle = cur.adv ? C.orange : C.blue;
+          ctx.beginPath(); ctx.arc(dd < busX - lastX ? lastX + dd : busX, dd < busX - lastX ? midY : midY - (dd - (busX - lastX)), 2.4, 0, 6.283); ctx.fill();
+        }
+      }
+      for (i = 0; i < layers.length; i++) {
+        var cx = pos[i][0].x, pi = cur ? ease((wave - i + 0.7) / 1.1) : 0, dev = cur && cur.adv ? ADV[i] : 0;
+        var val = cur ? Math.round(NOM[i] * (1 + dev + (rnd(cur.id * 13 + i) - 0.5) * 0.04) * pi) : 0, done = pi > 0.985, flag = done && dev > 0.1;
+        ctx.setLineDash([3, 3]); ctx.strokeStyle = (flag ? C.orangeDim : C.blueDim) + '0.6)'; ctx.beginPath(); ctx.moveTo(cx, topH - 8); ctx.lineTo(cx, apcY); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#0c1a36'; rr(ctx, cx - cw / 2, apcY, cw, apcH, 7); ctx.fill();
+        ctx.strokeStyle = flag ? C.orange : C.blueDim + (0.35 + 0.5 * (pi > 0 && !done ? 1 : 0)) + ')'; ctx.lineWidth = flag ? 1.6 : 1; rr(ctx, cx - cw / 2, apcY, cw, apcH, 7); ctx.stroke(); ctx.lineWidth = 1;
+        ctx.textAlign = 'center'; ctx.fillStyle = C.mute; ctx.font = '700 8px ' + MONO; ctx.fillText('APC ' + (i + 1), cx, apcY + 11);
+        ctx.fillStyle = flag ? C.orange : '#e6eefc'; ctx.font = '700 ' + (small ? 10 : 12) + 'px ' + MONO; ctx.fillText(('000' + val).slice(-4), cx, apcY + apcH - 8);
+        if (done) { ctx.font = '700 8px ' + MONO; ctx.fillStyle = flag ? C.orange : C.green; ctx.fillText(flag ? '+' + Math.round(dev * 100) + '%' : 'normal', cx, apcY + apcH + 11); }
+      }
       /* TANTO verdict */
-      var vx = w - pad - vw, vy = ty - 4, vh = s + 8, col = verdict === 'adv' ? C.red : verdict === 'clean' ? C.green : C.mute;
+      var col = verdict === 'adv' ? C.red : verdict === 'clean' ? C.green : C.mute;
       ctx.fillStyle = 'rgba(255,255,255,0.04)'; rr(ctx, vx, vy, vw, vh, 10); ctx.fill();
       ctx.strokeStyle = col; ctx.globalAlpha = verdict ? 0.9 : 0.3; ctx.lineWidth = verdict ? 1.6 : 1; rr(ctx, vx, vy, vw, vh, 10); ctx.stroke(); ctx.globalAlpha = 1; ctx.lineWidth = 1;
       if (verdict && vt < 0.7 && !REDUCED) { ctx.strokeStyle = col; ctx.globalAlpha = 0.5 * (1 - vt / 0.7); rr(ctx, vx - vt * 14, vy - vt * 14, vw + vt * 28, vh + vt * 28, 10 + vt * 14); ctx.stroke(); ctx.globalAlpha = 1; }
@@ -175,12 +201,12 @@
       else if (verdict === 'clean') ctx.fillText('CLEAN', vx + vw / 2, vy + vh / 2 + 12);
       else { ctx.font = '600 11px ' + SANS; ctx.fillText(cur ? 'analyzing' + '...'.slice(0, 1 + ((t * 3) | 0) % 3) : 'waiting', vx + vw / 2, vy + vh / 2 + 12); }
       /* APC trace */
-      var gx = pad, gy = topH + 26, gw = w - pad * 2, gh = h - gy - pad;
-      ctx.textAlign = 'left'; ctx.fillStyle = C.mute; ctx.font = '700 9px ' + MONO; ctx.fillText('AI PERFORMANCE COUNTER TRACE', gx, gy - 9);
+      var gx = pad, gy = apcY + apcH + 36, gw = w - pad * 2, gh = h - gy - pad;
+      ctx.textAlign = 'left'; ctx.fillStyle = C.mute; ctx.font = '700 9px ' + MONO; ctx.fillText(small ? 'COMBINED APC TRACE' : 'COMBINED APC TRACE SEEN BY TANTO', gx, gy - 9);
       ctx.fillStyle = 'rgba(255,255,255,0.03)'; rr(ctx, gx, gy, gw, gh, 8); ctx.fill();
       var yT = gy + gh - THR * gh;
       ctx.setLineDash([5, 5]); ctx.strokeStyle = C.orange; ctx.beginPath(); ctx.moveTo(gx, yT); ctx.lineTo(gx + gw, yT); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = C.orange; ctx.textAlign = 'right'; ctx.fillText('- - detection threshold', gx + gw, gy - 9);
+      ctx.fillStyle = C.orange; ctx.textAlign = 'right'; ctx.fillText(small ? '- - threshold' : '- - detection threshold', gx + gw, gy - 9);
       ctx.lineWidth = 2; ctx.lineJoin = 'round';
       for (i = 1; i < trace.length; i++) {
         var hi = trace[i] > THR || trace[i - 1] > THR;
