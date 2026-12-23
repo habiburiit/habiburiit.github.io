@@ -36,6 +36,23 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 
 <style>
 #news .section-heading:before{content:'Updates'}#publications .section-heading:before{content:'Research record'}#experience .section-heading:before{content:'Background'}#teaching .section-heading:before{content:'Mentoring & instruction'}#service .section-heading:before{content:'Academic community'}#contact .section-heading:before{content:'Get in touch'}
+#awards .section-heading:before{content:'Recognition'}
+#awards{background:#fff;padding-bottom:20px}
+.news-item.featured{background:#fff;border:1px solid #d9e1ea;border-left:4px solid var(--orange);border-radius:12px;padding:20px 22px;margin:10px 0;box-shadow:0 10px 26px rgba(15,30,50,.06)}
+.news-item.featured .news-content{font-size:16px}
+.news-content a{color:var(--blue2);font-weight:700;border-bottom:1px solid #bdd0ef}
+.award-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:40px}
+.award-card{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 30px rgba(15,30,50,.04);display:flex;flex-direction:column}
+.award-card img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border-bottom:1px solid var(--line)}
+.award-body{padding:22px 24px 26px}
+.award-name{font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.05;margin:8px 0 6px}
+.award-event{font-size:14px;color:var(--blue2);font-weight:700;margin-bottom:10px}
+.award-for{font-size:14px;color:#5a6777}
+.award-for a{color:var(--blue2);font-weight:700;border-bottom:1px solid #bdd0ef}
+.project-links svg{width:12px;height:12px;display:inline-block;vertical-align:-2px;margin-right:4px}
+.list-text a{color:var(--blue2);font-weight:700}
+@media(max-width:900px){.award-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.award-name{font-size:28px}.award-body{padding:22px}.news-item.featured{padding:16px}}
 </style>
 </head>
 <body>
@@ -52,6 +69,7 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
       <li><a href="#home" class="active">Home</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#news">News</a></li>
+      <li><a href="#awards">Awards</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#experience">Experience</a></li>
       <li><a href="#teaching">Teaching</a></li>
@@ -105,7 +123,7 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
         <div class="about-copy">
           <p><strong>Habibur Rahaman</strong> (Member, IEEE) is pursuing the Ph.D. degree in Electrical and Computer Engineering at the University of Florida under the guidance of <a href="https://ece.ufl.edu/people/faculty/name/swarup-bhunia/" target="_blank" rel="noopener"><strong>Prof. Swarup Bhunia</strong></a>. He received his Master's degree in Computer Science and Engineering from IIT Kharagpur.</p>
           <p>His work spans machine learning security, adversarial ML, AI hardware, hardware security, and VLSI testing, with publications in venues including ACM CCS, IEEE/CVF CVPR, ACM/IEEE DAC, IEEE Transactions on Computers, and related conferences and journals.</p>
-          <p>He previously worked at Intel in DFT and SoC security roles, and his research has received a Best Paper Award nomination at ATS and a Best Demo Award at the Warren B. Nelms Annual IoT Conference 2025.</p>
+          <p>He previously worked at Intel in DFT and SoC security roles, and his research has received the <strong>Best Poster Award</strong> at the Warren B. Nelms 4th Annual IoT Conference (2026) for (A)iSpy, the <strong>AIoT Innovator Award</strong> at the ACM SIGDA Research Forum of IEEE ICEdge 2026 for SAMURAI, a Best Demo Award at the Warren B. Nelms Annual IoT Conference 2025, and a Best Paper Award nomination at ATS.</p>
           <div class="research-interests"><div class="research-interests-label">Research themes</div><div class="tag-list">
             <span class="tag">ML Security</span><span class="tag">AI Hardware</span><span class="tag">Adversarial ML</span><span class="tag">Hardware Security</span><span class="tag">VLSI Testing</span><span class="tag">Bit-Flip Attacks</span><span class="tag">Backdoor Defenses</span><span class="tag">ML Supply Chain Security</span>
           </div></div>
@@ -133,7 +151,7 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
         </figure>
       </div>
       <div class="project-info">
-        <span class="project-tag">ML Infrastructure Trojans · CCS 2026</span>
+        <span class="project-tag">ML Infrastructure Trojans · ACM CCS 2026 · Best Poster Award</span>
         <h3 class="project-name">(A)iSpy</h3>
         <p class="project-subtitle">Parasitic Trojans for Machine Learning Infrastructure</p>
         <p class="project-abstract">
@@ -144,8 +162,13 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
           <span class="stat">Hyperparameter exfiltration</span>
           <span class="stat">Undetected by malware scanners</span>
           <span class="stat">ONNX Runtime + TensorRT</span>
+          <span class="stat">Presented at ACM CCS 2026, The Hague</span>
         </div>
         <div class="project-links">
+          <a href="https://dl.acm.org/doi/abs/10.1145/3830454.3846713" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            ACM Paper
+          </a>
           <a href="https://arxiv.org/pdf/2607.17550" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             arXiv
@@ -235,6 +258,10 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
           <span class="stat">No retraining</span>
         </div>
         <div class="project-links">
+          <a href="https://ieeexplore.ieee.org/abstract/document/11769746" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            IEEE Paper
+          </a>
           <a href="https://arxiv.org/pdf/2507.06380" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             arXiv
@@ -252,8 +279,20 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
     <h2 class="section-heading">Latest <em>news</em></h2>
     <ul class="news-list">
       <li class="news-item">
+        <div class="news-date">Dec 19, 2026</div>
+        <div class="news-content"><span class="news-tag">Award</span> Won the <strong>AIoT Innovator Award</strong> at the <strong>ACM SIGDA Research Forum</strong>, IEEE ICEdge 2026 (IISc Bangalore, India), for <strong>SAMURAI: Runtime Attack Detection in Edge AI Accelerators using AI Performance Counters (APC)</strong>.</div>
+      </li>
+      <li class="news-item">
+        <div class="news-date">Dec 4, 2026</div>
+        <div class="news-content"><span class="news-tag">Award</span> Won the <strong>Best Poster Award</strong> at the Warren B. Nelms 4th Annual IoT Conference for <strong>(A)iSpy: Parasitic Trojans for Machine Learning Infrastructure</strong>.</div>
+      </li>
+      <li class="news-item featured">
+        <div class="news-date">Nov 2026</div>
+        <div class="news-content"><span class="news-tag">Talk</span> Presented <strong>(A)iSpy: Parasitic Trojans for Machine Learning Infrastructure</strong> at <strong>ACM CCS 2026</strong> in The Hague, Netherlands. <a href="https://dl.acm.org/doi/abs/10.1145/3830454.3846713" target="_blank" rel="noopener">Read the paper in the ACM Digital Library</a></div>
+      </li>
+      <li class="news-item">
         <div class="news-date">Oct 2026</div>
-        <div class="news-content"><span class="news-tag">Journal</span> <strong>WINGS</strong> accepted with no further changes in <strong>IEEE Transactions on Computers</strong>.</div>
+        <div class="news-content"><span class="news-tag">Journal</span> <strong>WINGS</strong> accepted with no further changes in <strong>IEEE Transactions on Computers</strong>. <a href="https://ieeexplore.ieee.org/abstract/document/11769746" target="_blank" rel="noopener">IEEE Xplore</a></div>
       </li>
       <li class="news-item">
         <div class="news-date">Sep 2026</div>
@@ -299,12 +338,86 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
   </div>
 </section>
 
+<!-- ============ AWARDS ============ -->
+<section id="awards" class="reveal">
+  <div class="container">
+    <h2 class="section-heading">Awards &amp; <em>honors</em></h2>
+
+    <div class="award-grid">
+      <article class="award-card">
+        <img src="images/NELMS_BEST_POSTER_2026.jpg" alt="Best Poster Award trophy and certificate for (A)iSpy from the Warren B. Nelms 4th Annual IoT Conference, December 4, 2026">
+        <div class="award-body">
+          <span class="project-tag">December 4, 2026</span>
+          <h3 class="award-name">Best Poster Award</h3>
+          <div class="award-event">Warren B. Nelms 4th Annual IoT Conference · University of Florida</div>
+          <p class="award-for">For <strong>(A)iSpy: Parasitic Trojans for Machine Learning Infrastructure</strong>. <a href="https://dl.acm.org/doi/abs/10.1145/3830454.3846713" target="_blank" rel="noopener">ACM CCS 2026 paper</a></p>
+        </div>
+      </article>
+      <article class="award-card">
+        <img src="images/ICEDGE_AIOT_INNOVATOR_AWARD_2026.jpg" alt="AIoT Innovator Award certificate from IEEE ICEdge 2026 presented to Habibur Rahaman for the SAMURAI demo">
+        <div class="award-body">
+          <span class="project-tag">December 19, 2026</span>
+          <h3 class="award-name">AIoT Innovator Award</h3>
+          <div class="award-event">ACM SIGDA Research Forum · IEEE ICEdge 2026 · IISc Bangalore, India</div>
+          <p class="award-for">For <strong>SAMURAI: Runtime Attack Detection in Edge AI Accelerators using AI Performance Counters (APC)</strong>.</p>
+        </div>
+      </article>
+      <article class="award-card">
+        <img src="images/NELMS_BEST_DEMO_2025.jpg" alt="UF Innovate Certificate of Recognition, Demo Award, presented to Habibur Rahaman at the Warren B. Nelms Annual IoT Conference 2025">
+        <div class="award-body">
+          <span class="project-tag">October 2025</span>
+          <h3 class="award-name">Best Demo Award</h3>
+          <div class="award-event">UF Innovate · Warren B. Nelms Annual IoT Conference 2025</div>
+          <p class="award-for">For the <a href="https://github.com/habiburiit/SAMURAI_Defense" target="_blank" rel="noopener">SAMURAI tool</a> demonstration.</p>
+        </div>
+      </article>
+    </div>
+
+    <div>
+      <div class="list-item">
+        <span class="list-marker">2026</span>
+        <div class="list-text">
+          <strong>AIoT Innovator Award</strong> - ACM SIGDA Research Forum, IEEE ICEdge 2026, IISc Bangalore, India
+          <span class="sub">For SAMURAI: Runtime Attack Detection in Edge AI Accelerators using AI Performance Counters (APC)</span>
+        </div>
+      </div>
+      <div class="list-item">
+        <span class="list-marker">2026</span>
+        <div class="list-text">
+          <strong>Best Poster Award</strong> - Warren B. Nelms 4th Annual IoT Conference, University of Florida
+          <span class="sub">For (A)iSpy: Parasitic Trojans for Machine Learning Infrastructure</span>
+        </div>
+      </div>
+      <div class="list-item">
+        <span class="list-marker">2025</span>
+        <div class="list-text">
+          <strong>Best Demo Award</strong> - UF Innovate, Warren B. Nelms Annual IoT Conference
+          <span class="sub">For the <a href="https://github.com/habiburiit/SAMURAI_Defense" target="_blank" rel="noopener">SAMURAI tool</a> demonstration</span>
+        </div>
+      </div>
+      <div class="list-item">
+        <span class="list-marker">2025</span>
+        <div class="list-text">
+          <strong>First Prize</strong> - Research Forum Presentation, AIIOT 2025
+        </div>
+      </div>
+      <div class="list-item">
+        <span class="list-marker">2024</span>
+        <div class="list-text">
+          <strong>Best Paper Nominee</strong> - IEEE Asian Test Symposium (ATS)
+          <span class="sub">For the SAMURAI framework paper</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ PUBLICATIONS ============ -->
 <section id="publications" class="reveal">
   <div class="container">
     <h2 class="section-heading">Selected <em>publications</em></h2>
 
-    <p style="color: var(--ink-light); font-size: 14px; margin-bottom: 32px;">
+    <p style="color: var(--muted); font-size: 14px; margin-bottom: 32px;">
       For a complete list, see <a href="https://scholar.google.com/citations?user=jU1-z9UAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>.
     </p>
 
@@ -317,8 +430,9 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
           <div class="pub-content">
             <div class="pub-title">(A)iSpy: Parasitic Trojans for Machine Learning Infrastructure</div>
             <div class="pub-authors"><strong>H. Rahaman</strong>, <a href="https://fsuya.org/group/" target="_blank" rel="noopener">Q. Xu</a>, Z. Haider, P. Chakraborty, S. Bhunia, F. Suya</div>
-            <div class="pub-venue">ACM Conference on Computer and Communications Security (CCS)</div>
+            <div class="pub-venue">ACM Conference on Computer and Communications Security (CCS), The Hague, Netherlands</div>
             <div class="pub-links">
+              <a href="https://dl.acm.org/doi/abs/10.1145/3830454.3846713" target="_blank" rel="noopener">ACM DL</a>
               <a href="https://arxiv.org/pdf/2607.17550" target="_blank" rel="noopener">arXiv</a>
             </div>
           </div>
@@ -422,6 +536,7 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
             <div class="pub-authors"><strong>H. Rahaman</strong>, A. Chatterjee, S. Bhunia</div>
             <div class="pub-venue">IEEE Transactions on Computers</div>
             <div class="pub-links">
+              <a href="https://ieeexplore.ieee.org/abstract/document/11769746" target="_blank" rel="noopener">IEEE</a>
               <a href="https://arxiv.org/pdf/2507.06380" target="_blank" rel="noopener">arXiv</a>
             </div>
           </div>
@@ -731,28 +846,6 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
             <span class="sub">University of Florida</span>
           </div>
         </div>
-
-        <h3 class="subsection-title">Awards & Honors</h3>
-        <div class="list-item">
-          <span class="list-marker">2025</span>
-          <div class="list-text">
-            <strong>Best Demo Award</strong> - UF Innovate, Warren B. Nelms Annual IoT Conference
-            <span class="sub">For the <a href="https://github.com/habiburiit/SAMURAI_Defense" target="_blank" rel="noopener">SAMURAI tool</a> demonstration</span>
-          </div>
-        </div>
-        <div class="list-item">
-          <span class="list-marker">2025</span>
-          <div class="list-text">
-            <strong>First Prize</strong> - Research Forum Presentation, AIIOT 2025
-          </div>
-        </div>
-        <div class="list-item">
-          <span class="list-marker">2024</span>
-          <div class="list-text">
-            <strong>Best Paper Nominee</strong> - IEEE Asian Test Symposium (ATS)
-            <span class="sub">For the SAMURAI framework paper</span>
-          </div>
-        </div>
       </div>
 
     </div>
@@ -763,23 +856,44 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 <section id="service" class="reveal">
   <div class="container">
     <h2 class="section-heading">Professional <em>service</em></h2>
-    <div>
-      <h3 class="subsection-title">Reviewer</h3>
-      <div class="list-item">
-        <span class="list-marker">2025</span>
-        <div class="list-text">International Symposium on Devices, Circuits and Systems (ISDCS)</div>
+    <div class="two-col">
+      <div>
+        <h3 class="subsection-title">Conference Reviewer</h3>
+        <div class="list-item">
+          <span class="list-marker">Current</span>
+          <div class="list-text"><strong>International Conference on Learning Representations (ICLR)</strong></div>
+        </div>
+        <div class="list-item">
+          <span class="list-marker">Current</span>
+          <div class="list-text"><strong>IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</strong></div>
+        </div>
+        <div class="list-item">
+          <span class="list-marker">2025</span>
+          <div class="list-text">International Symposium on Devices, Circuits and Systems (ISDCS)</div>
+        </div>
+        <div class="list-item">
+          <span class="list-marker">2025</span>
+          <div class="list-text">Conference on Secure IoT, Assured and Trusted Computing</div>
+        </div>
+        <div class="list-item">
+          <span class="list-marker">2025</span>
+          <div class="list-text">IEEE Custom Integrated Circuits Conference (CICC)</div>
+        </div>
+        <div class="list-item">
+          <span class="list-marker">2024</span>
+          <div class="list-text">VLSI Design Conference</div>
+        </div>
       </div>
-      <div class="list-item">
-        <span class="list-marker">2025</span>
-        <div class="list-text">Conference on Secure IoT, Assured and Trusted Computing</div>
-      </div>
-      <div class="list-item">
-        <span class="list-marker">2025</span>
-        <div class="list-text">IEEE Custom Integrated Circuits Conference (CICC)</div>
-      </div>
-      <div class="list-item">
-        <span class="list-marker">2024</span>
-        <div class="list-text">VLSI Design Conference</div>
+      <div>
+        <h3 class="subsection-title">Journal Reviewer</h3>
+        <div class="list-item">
+          <span class="list-marker">Current</span>
+          <div class="list-text"><strong><a href="https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=6221038" target="_blank" rel="noopener">IEEE Design &amp; Test</a></strong></div>
+        </div>
+        <div class="list-item">
+          <span class="list-marker">Current</span>
+          <div class="list-text"><strong>Journal of Hardware and Systems Security</strong></div>
+        </div>
       </div>
     </div>
   </div>
@@ -829,7 +943,7 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 <footer>
   <div class="footer-inner">
     <span>© 2026 Habibur Rahaman</span>
-    <span>Last updated: October 2026</span>
+    <span>Last updated: December 2026</span>
   </div>
 </footer>
 
