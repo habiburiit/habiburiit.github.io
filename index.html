@@ -54,6 +54,7 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 @media(max-width:900px){.award-grid{grid-template-columns:1fr}}
 @media(max-width:640px){.award-name{font-size:28px}.award-body{padding:22px}.news-item.featured{padding:16px}}
 </style>
+<link rel="stylesheet" href="ai-anim.css">
 </head>
 <body>
 
@@ -83,6 +84,7 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 
 <!-- ============ HOME / BIOGRAPHY ============ -->
 <section id="home">
+  <canvas id="heroNet" aria-hidden="true"></canvas>
   <div class="hero-shell">
     <div class="hero-copy">
       <div class="hero-kicker">Ph.D. Researcher · University of Florida</div>
@@ -129,6 +131,42 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
           </div></div>
         </div>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESEARCH IN MOTION ============ -->
+<section id="lab" class="reveal">
+  <div class="container">
+    <h2 class="section-heading">Research <em>in motion</em></h2>
+    <p class="lab-intro">Two small animations of ideas from my papers. Press the buttons to send inputs to the accelerator or to switch the Trojan on.</p>
+    <div class="lab-grid">
+
+      <article class="lab-card">
+        <span class="lab-tag">Defense · SAMURAI</span>
+        <h3 class="lab-title">Catching an attack at runtime</h3>
+        <p class="lab-sub">AI Performance Counters watch the accelerator during inference, and the on-chip TANTO engine flags the input when the trace looks abnormal.</p>
+        <canvas class="lab-canvas" id="samuraiCanvas" role="img" aria-label="Animation: inputs pass through an AI accelerator while a performance counter trace is monitored; an adversarial input pushes the trace above a threshold and is flagged"></canvas>
+        <div class="lab-controls">
+          <button class="lab-btn" id="samuraiClean" type="button">Send clean input</button>
+          <button class="lab-btn hot" id="samuraiAdv" type="button">Send adversarial input</button>
+          <span class="lab-stat" id="samuraiStat">inputs 0  ·  flagged 0</span>
+        </div>
+        <p class="lab-note">Illustration of the concept, not a live measurement.</p>
+      </article>
+
+      <article class="lab-card">
+        <span class="lab-tag">Attack · (A)iSpy</span>
+        <h3 class="lab-title">A parasite inside the runtime</h3>
+        <p class="lab-sub">Registered as an ordinary runtime extension, the Trojan observes tensor state in the graph, then amplifies poisoned gradients so a weak poisoning attack becomes a working backdoor.</p>
+        <canvas class="lab-canvas" id="aispyCanvas" role="img" aria-label="Animation: a computation graph with a parasitic extension tapping its edges; when activated, backward gradients are amplified and the backdoor attack success rate rises from about 0 to 100 percent while clean accuracy is unchanged"></canvas>
+        <div class="lab-controls">
+          <button class="lab-btn hot" id="aispyToggle" type="button">Activate (A)iSpy</button>
+          <span class="lab-stat" id="aispyStat">state: observe (dormant)</span>
+        </div>
+        <p class="lab-note">Illustration of the concept, not a live measurement.</p>
+      </article>
+
     </div>
   </div>
 </section>
@@ -993,5 +1031,6 @@ window.addEventListener('scroll', () => {
 });
 </script>
 
+<script src="ai-anim.js" defer></script>
 </body>
 </html>
