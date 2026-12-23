@@ -56,6 +56,7 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 </style>
 <link rel="stylesheet" href="ai-anim.css">
 <link rel="stylesheet" href="aispy-agent.css">
+<link rel="stylesheet" href="research-scenes.css">
 </head>
 <body>
 
@@ -140,23 +141,19 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 <section id="lab" class="reveal">
   <div class="container">
     <h2 class="section-heading">Research <em>in motion</em></h2>
-    <p class="lab-intro">Two small animations of ideas from my papers. Press the buttons to send inputs to the accelerator or to choose which attack the insider agent launches.</p>
+    <p class="lab-intro">Seven short animations, one for each paper. Pick a paper, then use the buttons under the animation to try its cases.</p>
+    <div class="paper-tabs" role="tablist" aria-label="Choose a paper">
+      <button class="paper-tab" type="button" role="tab" id="tab-aispy" aria-controls="scene-aispy" aria-selected="true">(A)iSpy<small>CCS 2026</small></button>
+      <button class="paper-tab" type="button" role="tab" id="tab-samurai" aria-controls="scene-samurai" aria-selected="false">SAMURAI<small>IEEE TCASAI</small></button>
+      <button class="paper-tab" type="button" role="tab" id="tab-bareai" aria-controls="scene-bareai" aria-selected="false">BARE-AI<small>arXiv 2026</small></button>
+      <button class="paper-tab" type="button" role="tab" id="tab-wings" aria-controls="scene-wings" aria-selected="false">WINGS<small>IEEE TC</small></button>
+      <button class="paper-tab" type="button" role="tab" id="tab-dash" aria-controls="scene-dash" aria-selected="false">DASH<small>CVPR 2026</small></button>
+      <button class="paper-tab" type="button" role="tab" id="tab-sanai" aria-controls="scene-sanai" aria-selected="false">SANAI<small>arXiv 2026</small></button>
+      <button class="paper-tab" type="button" role="tab" id="tab-lean" aria-controls="scene-lean" aria-selected="false">LEAN<small>arXiv 2026</small></button>
+    </div>
     <div class="lab-grid stacked">
 
-      <article class="lab-card">
-        <span class="lab-tag">Defense · SAMURAI</span>
-        <h3 class="lab-title">Catching an attack at runtime</h3>
-        <p class="lab-sub">An AI Performance Counter (APC) sits on each layer and counts its activity during inference. The on-chip TANTO engine reads all the counters and flags the input when they drift from normal.</p>
-        <canvas class="lab-canvas" id="samuraiCanvas" role="img" aria-label="Animation: inputs pass through an AI accelerator while a performance counter trace is monitored; an adversarial input pushes the trace above a threshold and is flagged"></canvas>
-        <div class="lab-controls">
-          <button class="lab-btn" id="samuraiClean" type="button">Send clean input</button>
-          <button class="lab-btn hot" id="samuraiAdv" type="button">Send adversarial input</button>
-          <span class="lab-stat" id="samuraiStat">inputs 0  ·  flagged 0</span>
-        </div>
-        <p class="lab-note">Illustration of the concept, not a live measurement.</p>
-      </article>
-
-      <article class="lab-card">
+      <article class="lab-card" id="scene-aispy" role="tabpanel" aria-labelledby="tab-aispy">
         <span class="lab-tag">Attack · (A)iSpy</span>
         <h3 class="lab-title">The insider agent</h3>
         <p class="lab-sub">An attacker ships what looks like an ordinary runtime extension. Inside it is (A)iSpy, an insider agent that watches the tensors in the computation graph and then launches an attack. Pick one.</p>
@@ -171,6 +168,95 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
           <span class="lab-stat" id="agentStat"></span>
         </div>
         <p class="lab-note">Illustration of the concept, not a live measurement.</p>
+      </article>
+
+      <article class="lab-card" id="scene-samurai" role="tabpanel" aria-labelledby="tab-samurai" data-scene="samurai" hidden>
+        <span class="lab-tag">Defense · SAMURAI</span>
+        <h3 class="lab-title">The guard at the output</h3>
+        <p class="lab-sub">Performance counters sit on every layer of the accelerator. The on-chip TANTO engine reads them during inference, and SAMURAI stops the answer when the input is an attack.</p>
+        <canvas class="lab-canvas agent-canvas" role="img" aria-label="Animation: a samurai guards the output of an AI accelerator. Counters on each layer feed the TANTO engine. A clean input passes; an adversarial input is cut down."></canvas>
+        <div class="lab-controls">
+          <button class="lab-btn" type="button" data-v>Adversarial input</button>
+          <button class="lab-btn" type="button" data-v>Clean input</button>
+          <button class="lab-btn" type="button" data-pause>Pause</button>
+          <span class="lab-stat"></span>
+        </div>
+        <p class="lab-note">Illustration of the concept. Result numbers are from the paper. <a class="lab-link" href="https://ieeexplore.ieee.org/abstract/document/11471824" target="_blank" rel="noopener">Read the paper</a></p>
+      </article>
+
+      <article class="lab-card" id="scene-bareai" role="tabpanel" aria-labelledby="tab-bareai" data-scene="bareai" hidden>
+        <span class="lab-tag">Defense · BARE-AI</span>
+        <h3 class="lab-title">The doctor for flipped bits</h3>
+        <p class="lab-sub">An attacker flips bits in the stored weights. The PULSE detector notices the change in the counters, finds the damaged layer and repairs it, with no retraining.</p>
+        <canvas class="lab-canvas agent-canvas" role="img" aria-label="Animation: an attacker flips bits in one layer. A doctor named PULSE detects the attack, finds the layer with the largest activation shift and repairs its weights, and accuracy returns."></canvas>
+        <div class="lab-controls">
+          <button class="lab-btn" type="button" data-v>ResNet-18</button>
+          <button class="lab-btn" type="button" data-v>ResNet-50</button>
+          <button class="lab-btn" type="button" data-v>VGG-16</button>
+          <button class="lab-btn" type="button" data-pause>Pause</button>
+          <span class="lab-stat"></span>
+        </div>
+        <p class="lab-note">Illustration of the concept. Result numbers are from the paper. <a class="lab-link" href="https://arxiv.org/abs/2610.08739" target="_blank" rel="noopener">Read the paper</a></p>
+      </article>
+
+      <article class="lab-card" id="scene-wings" role="tabpanel" aria-labelledby="tab-wings" data-scene="wings" hidden>
+        <span class="lab-tag">Efficiency · WINGS</span>
+        <h3 class="lab-title">The weight generator</h3>
+        <p class="lab-sub">Most weights do not need to be stored. WINGS keeps the sensitive layers, compresses the others with PCA, and predicts them with small regression models at inference time.</p>
+        <canvas class="lab-canvas agent-canvas" role="img" aria-label="Animation: a winged builder compresses the low-sensitivity layers of a network, empties the weight storage, and rebuilds each layer from the one before it at inference time."></canvas>
+        <div class="lab-controls">
+          <button class="lab-btn" type="button" data-v>FC layers</button>
+          <button class="lab-btn" type="button" data-v>AlexNet</button>
+          <button class="lab-btn" type="button" data-v>ResNet-50</button>
+          <button class="lab-btn" type="button" data-pause>Pause</button>
+          <span class="lab-stat"></span>
+        </div>
+        <p class="lab-note">Illustration of the concept. Result numbers are from the paper. <a class="lab-link" href="https://ieeexplore.ieee.org/abstract/document/11769746" target="_blank" rel="noopener">Read the paper</a></p>
+      </article>
+
+      <article class="lab-card" id="scene-dash" role="tabpanel" aria-labelledby="tab-dash" data-scene="dash" hidden>
+        <span class="lab-tag">Attack · DASH</span>
+        <h3 class="lab-title">The relay of attacks</h3>
+        <p class="lab-sub">Several standard attacks propose a change to the image. DASH learns how to blend them, stage after stage, so the model is fooled while the image looks the same.</p>
+        <canvas class="lab-canvas agent-canvas" role="img" aria-label="Animation: a runner carries an image through three stages. In each stage, learned weights blend several base attacks. The final image fools the model and still looks like the original."></canvas>
+        <div class="lab-controls">
+          <button class="lab-btn" type="button" data-v>Compare with AdvAD</button>
+          <button class="lab-btn" type="button" data-v>Compare with DiffAttack</button>
+          <button class="lab-btn" type="button" data-pause>Pause</button>
+          <span class="lab-stat"></span>
+        </div>
+        <p class="lab-note">Illustration of the concept. Result numbers are from the paper. <a class="lab-link" href="https://arxiv.org/abs/2508.13309" target="_blank" rel="noopener">Read the paper</a></p>
+      </article>
+
+      <article class="lab-card" id="scene-sanai" role="tabpanel" aria-labelledby="tab-sanai" data-scene="sanai" hidden>
+        <span class="lab-tag">Defense · SANAI</span>
+        <h3 class="lab-title">The keeper of the hidden key</h3>
+        <p class="lab-sub">SANAI protects the most critical weights with an error-correcting code and hides the parity inside other weights with a secret key, so no extra parity storage is needed.</p>
+        <canvas class="lab-canvas agent-canvas" role="img" aria-label="Animation: a robed keeper holding a golden key hides parity bits in the low bits of other weights. When an attacker flips critical bits, the key recovers the parity and the bits are repaired."></canvas>
+        <div class="lab-controls">
+          <button class="lab-btn" type="button" data-v>Bit search</button>
+          <button class="lab-btn" type="button" data-v>Targeted attack</button>
+          <button class="lab-btn" type="button" data-v>LLM attack</button>
+          <button class="lab-btn" type="button" data-pause>Pause</button>
+          <span class="lab-stat"></span>
+        </div>
+        <p class="lab-note">Illustration of the concept. Result numbers are from the paper. <a class="lab-link" href="https://arxiv.org/abs/2611.02042" target="_blank" rel="noopener">Read the paper</a></p>
+      </article>
+
+      <article class="lab-card" id="scene-lean" role="tabpanel" aria-labelledby="tab-lean" data-scene="lean" hidden>
+        <span class="lab-tag">Efficiency · LEAN</span>
+        <h3 class="lab-title">The trainer who trims the tail</h3>
+        <p class="lab-sub">A few weights cause most of the damage when they flip. LEAN adds a penalty to the training loss that reshapes the sensitivity distribution, so fewer weights need protection.</p>
+        <canvas class="lab-canvas agent-canvas" role="img" aria-label="Animation: a histogram of weight sensitivity with a long tail. A trainer pushes the tail back below the sensitive line as the loss penalty is turned up."></canvas>
+        <div class="lab-controls">
+          <button class="lab-btn" type="button" data-v>Fewer sensitive weights</button>
+          <button class="lab-btn" type="button" data-v>Less parity</button>
+          <button class="lab-btn" type="button" data-v>More flips survived</button>
+          <button class="lab-btn" type="button" data-v>Smaller storage</button>
+          <button class="lab-btn" type="button" data-pause>Pause</button>
+          <span class="lab-stat"></span>
+        </div>
+        <p class="lab-note">Illustration of the concept. Result numbers are from the paper. <a class="lab-link" href="https://arxiv.org/abs/2610.28872" target="_blank" rel="noopener">Read the paper</a></p>
       </article>
 
     </div>
@@ -1039,5 +1125,6 @@ window.addEventListener('scroll', () => {
 
 <script src="ai-anim.js" defer></script>
 <script src="aispy-agent.js" defer></script>
+<script src="research-scenes.js" defer></script>
 </body>
 </html>
