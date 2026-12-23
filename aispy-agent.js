@@ -24,6 +24,9 @@
   var WIDE = { w: 1080, h: 520, atk: [100, 330, 1], atkLab: [100, 66], gate: 236, rt: [250, 40, 520, 370], gy: 128, floor: 326, slotY: 340, ag: 1, imp: [796, 40, 264, 370], ph: [20, 430, 1040], cap: 17, opw: 62 };
   var SLIM = { w: 380, h: 690, atk: [62, 156, 0.72], atkLab: [62, 20], gate: 142, rt: [10, 190, 360, 248], gy: 246, floor: 392, slotY: 402, ag: 0.8, imp: [10, 452, 360, 156], ph: [10, 622, 360], cap: 12.5, opw: 44 };
 
+  /* ImageNet photo from the DASH paper figure */
+  var photo = new Image(); photo.onload = function () { window.dispatchEvent(new Event('resize')); }; photo.src = window.SCENE_PHOTOS || 'images/SCENE_PHOTOS.jpg';
+
   /* helpers */
   function cl(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
   function ez(x) { x = cl(x); return x * x * (3 - 2 * x); }
@@ -123,8 +126,9 @@
     /* content area: cx, cy, cw, ch */
     var cx = x, cy = slim ? y + 8 : y + 48, cw = w, ch = r[1] + r[3] - cy - 14, p = ez(ex * 0.75 + im * 0.25);
     if (cur === 0) {
-      var ts = slim ? 62 : 104, g = 6, c = ts / g, j;
-      for (i = 0; i < g; i++) for (j = 0; j < g; j++) { ctx.fillStyle = 'hsl(' + (200 + 35 * rnd(i * 5 + j)) + ',45%,' + (28 + 36 * rnd(i * 7 + j * 13)) + '%)'; ctx.fillRect(cx + i * c, cy + j * c, c - 1, c - 1); }
+      var ts = slim ? 62 : 104, g = 6, c = ts / g;
+      if (photo.complete && photo.naturalWidth) ctx.drawImage(photo, 1, 1, 178, 178, cx, cy, ts, ts); else { ctx.fillStyle = '#33507f'; ctx.fillRect(cx, cy, ts, ts); }
+      ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1.4; ctx.strokeRect(cx, cy, ts, ts);
       ctx.fillStyle = OR; ctx.fillRect(cx + ts - c * 1.2, cy + ts - c * 1.2, c * 1.1, c * 1.1);
       txt('input + trigger', cx + ts + 12, cy + 14, 12, MU, 'left', 600);
       txt('model says', cx + ts + 12, cy + 34, 12, MU, 'left', 600);

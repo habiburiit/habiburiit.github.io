@@ -141,13 +141,14 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
 <section id="lab" class="reveal">
   <div class="container">
     <h2 class="section-heading">Research <em>in motion</em></h2>
-    <p class="lab-intro">Seven short animations, one for each paper. Pick a paper, then use the buttons under the animation to try its cases.</p>
+    <p class="lab-intro">Eight short animations, one for each paper. Pick a paper, then use the buttons under the animation to try its cases.</p>
     <div class="paper-tabs" role="tablist" aria-label="Choose a paper">
       <button class="paper-tab" type="button" role="tab" id="tab-aispy" aria-controls="scene-aispy" aria-selected="true">(A)iSpy<small>CCS 2026</small></button>
       <button class="paper-tab" type="button" role="tab" id="tab-samurai" aria-controls="scene-samurai" aria-selected="false">SAMURAI<small>IEEE TCASAI</small></button>
       <button class="paper-tab" type="button" role="tab" id="tab-bareai" aria-controls="scene-bareai" aria-selected="false">BARE-AI<small>arXiv 2026</small></button>
       <button class="paper-tab" type="button" role="tab" id="tab-wings" aria-controls="scene-wings" aria-selected="false">WINGS<small>IEEE TC</small></button>
       <button class="paper-tab" type="button" role="tab" id="tab-dash" aria-controls="scene-dash" aria-selected="false">DASH<small>CVPR 2026</small></button>
+      <button class="paper-tab" type="button" role="tab" id="tab-e3code" aria-controls="scene-e3code" aria-selected="false">E³-CODE<small>DAC 2026</small></button>
       <button class="paper-tab" type="button" role="tab" id="tab-sanai" aria-controls="scene-sanai" aria-selected="false">SANAI<small>arXiv 2026</small></button>
       <button class="paper-tab" type="button" role="tab" id="tab-lean" aria-controls="scene-lean" aria-selected="false">LEAN<small>arXiv 2026</small></button>
     </div>
@@ -226,6 +227,21 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
           <span class="lab-stat"></span>
         </div>
         <p class="lab-note">Illustration of the concept. Result numbers are from the paper. <a class="lab-link" href="https://arxiv.org/abs/2508.13309" target="_blank" rel="noopener">Read the paper</a></p>
+      </article>
+
+      <article class="lab-card" id="scene-e3code" role="tabpanel" aria-labelledby="tab-e3code" data-scene="e3code" hidden>
+        <span class="lab-tag">Defense · E³-CODE</span>
+        <h3 class="lab-title">The tailor who stitches parity</h3>
+        <p class="lab-sub">Burst errors corrupt many neighboring bits of the stored weights. E³-CODE embeds the parity across the whole weight, at places chosen by an optimizer, so errors are corrected with no extra memory.</p>
+        <canvas class="lab-canvas agent-canvas" role="img" aria-label="Animation: an optimizer plans parity positions across the bits of the weights, a tailor stitches the parity bits in, a burst error from a storm cloud corrupts neighboring bits, and the embedded parity repairs them. A panel compares accuracy at 6% burst errors with other schemes."></canvas>
+        <div class="lab-controls">
+          <button class="lab-btn" type="button" data-v>ResNet-50</button>
+          <button class="lab-btn" type="button" data-v>MobileNet-V2</button>
+          <button class="lab-btn" type="button" data-v>ResNet-18</button>
+          <button class="lab-btn" type="button" data-pause>Pause</button>
+          <span class="lab-stat"></span>
+        </div>
+        <p class="lab-note">Illustration of the concept. Result numbers are from the paper. <a class="lab-link" href="https://dl.acm.org/doi/10.1145/3770743.3804041" target="_blank" rel="noopener">Read the paper</a></p>
       </article>
 
       <article class="lab-card" id="scene-sanai" role="tabpanel" aria-labelledby="tab-sanai" data-scene="sanai" hidden>
@@ -399,6 +415,114 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
         </div>
       </div>
     </article>
+
+    <!-- BARE-AI -->
+    <article class="project-card">
+      <div class="project-image">
+        <img src="images/BAREAI.png" alt="BARE-AI: PULSE detects a bit-flip attack, locates the damaged layer and repairs its weights">
+      </div>
+      <div class="project-info">
+        <span class="project-tag">Bit-Flip Defense · arXiv 2026</span>
+        <h3 class="project-name">BARE-AI</h3>
+        <p class="project-subtitle">Bit-Flip Attack Resilience in AI Hardware through Built-in Performance Monitors</p>
+        <p class="project-abstract">
+          A few flipped bits in stored weights can break a neural network. BARE-AI reads <strong>AI Performance Counters</strong> during inference, and a small detector called <strong>PULSE</strong> reports when the model is compromised. It then finds the damaged layer from its activation shift and repairs the outlier weights, with no retraining.
+        </p>
+        <div class="project-stats">
+          <span class="stat">Up to 98% detection, vision models</span>
+          <span class="stat">ResNet-18: 0.1% to 67.4% after repair</span>
+          <span class="stat">&lt; 3% energy · &lt; 4% area</span>
+        </div>
+        <div class="project-links">
+          <a href="https://arxiv.org/abs/2610.08739" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            arXiv
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- E³-CODE -->
+    <article class="project-card reverse">
+      <div class="project-image">
+        <img src="images/E3CODE.png" alt="E³-CODE: A tailor stitches parity bits into the weights, which then repair a burst error">
+      </div>
+      <div class="project-info">
+        <span class="project-tag">Error Correction · DAC 2026</span>
+        <h3 class="project-name">E³-CODE</h3>
+        <p class="project-subtitle">Embedded and Efficient Error-Correcting Code for Error-Resilient Neural Networks</p>
+        <p class="project-abstract">
+          Edge devices suffer burst errors that corrupt many neighboring weight bits at once. E³-CODE embeds <strong>multi-bit parity</strong> across the whole weight, not only in the last bits, and an <strong>optimizer</strong> places the weights and the parity together. The model recovers from bursts with no extra memory, and a hybrid version adds less than 2% for more protection.
+        </p>
+        <div class="project-stats">
+          <span class="stat">No extra memory</span>
+          <span class="stat">ResNet-50, 6% burst errors: 70.0%</span>
+          <span class="stat">Hybrid: 74.7% (no errors: 76.1%)</span>
+          <span class="stat">Weight nulling: 0.4%</span>
+        </div>
+        <div class="project-links">
+          <a href="https://dl.acm.org/doi/10.1145/3770743.3804041" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            ACM Paper
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- SANAI -->
+    <article class="project-card">
+      <div class="project-image">
+        <img src="images/SANAI.png" alt="SANAI: A keeper with a key hides parity bits in other weights and uses them to repair flipped bits">
+      </div>
+      <div class="project-info">
+        <span class="project-tag">Error Correction · arXiv 2026</span>
+        <h3 class="project-name">SANAI</h3>
+        <p class="project-subtitle">Secure ECC Distributed Keyed Parity Embedded in Weights for Protecting Neural Networks against Bit-Flip Attacks</p>
+        <p class="project-abstract">
+          Error-correcting codes protect weights but normally need extra memory for parity. SANAI protects the top bits of the most <strong>sensitive weights</strong> and hides the parity in the low bits of other weights with a <strong>secret key</strong>. At read time the key recovers the parity and the code repairs the flipped bits.
+        </p>
+        <div class="project-stats">
+          <span class="stat">Zero added parity storage</span>
+          <span class="stat">Up to 12% bit error rate</span>
+          <span class="stat">500 flips: 94.9% vs 10.1% unprotected</span>
+          <span class="stat">0.41% checker area</span>
+        </div>
+        <div class="project-links">
+          <a href="https://arxiv.org/abs/2611.02042" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            arXiv
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- LEAN -->
+    <article class="project-card reverse">
+      <div class="project-image">
+        <img src="images/LEAN.png" alt="LEAN: A trainer pushes the tail of the weight sensitivity distribution back below the sensitive line">
+      </div>
+      <div class="project-info">
+        <span class="project-tag">Efficient Training · arXiv 2026</span>
+        <h3 class="project-name">LEAN</h3>
+        <p class="project-subtitle">Loss-Engineered Modulation of the Model Weight-Sensitivity Distribution for Efficient, Error-Tolerant Neural Networks</p>
+        <p class="project-abstract">
+          A small share of the weights causes much of the damage when bits flip. LEAN adds one term to the <strong>training loss</strong> that reshapes the whole <strong>sensitivity distribution</strong>, so fewer weights are critical. The model then needs less parity, tolerates more bit flips and can be stored in fewer bits.
+        </p>
+        <div class="project-stats">
+          <span class="stat">5x to 13x fewer sensitive weights</span>
+          <span class="stat">Accuracy within 0.5 points</span>
+          <span class="stat">3.7x less parity</span>
+          <span class="stat">2.4x smaller than INT8</span>
+        </div>
+        <div class="project-links">
+          <a href="https://arxiv.org/abs/2610.28872" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            arXiv
+          </a>
+        </div>
+      </div>
+    </article>
+
 
   </div>
 </section>
@@ -593,8 +717,11 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
           <div class="pub-year">2026</div>
           <div class="pub-content">
             <div class="pub-title">E³-CODE: Embedded and Efficient Error-Correcting Code for Error-Resilient Neural Networks</div>
-            <div class="pub-authors">N. Kamineni, <strong>H. Rahaman</strong>, S. Bhunia, R. Ewetz</div>
+            <div class="pub-authors">V. N. Kamineni, <strong>H. Rahaman</strong>, O. Sen, B. Chatterjee, S. Bhunia, R. Ewetz</div>
             <div class="pub-venue">63rd Design Automation Conference (DAC), Long Beach, CA</div>
+            <div class="pub-links">
+              <a href="https://dl.acm.org/doi/10.1145/3770743.3804041" target="_blank" rel="noopener">ACM DL</a>
+            </div>
           </div>
         </li>
 
@@ -743,6 +870,40 @@ footer{background:#07152c;color:#9fb0c8;padding:26px 0}.footer-inner{width:min(1
             <div class="pub-title">BARE-AI: Bit-Flip Attack Resilience in AI Hardware through Built-in Performance Monitors <span class="pub-tag review">Submitted</span></div>
             <div class="pub-authors"><strong>H. Rahaman</strong>, S. Bhattacharya, S. Das, K. Basu, S. Bhunia</div>
             <div class="pub-venue">IEEE Transactions on Very Large Scale Integration (VLSI) Systems</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2610.08739" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </li>
+
+      </ul>
+    </div>
+
+    <div class="pub-group">
+      <h3 class="pub-group-title">Preprints <span class="pub-count">arXiv</span></h3>
+      <ul class="pub-list">
+
+        <li class="pub">
+          <div class="pub-year">2026</div>
+          <div class="pub-content">
+            <div class="pub-title">SANAI: Secure ECC Distributed Keyed Parity Embedded in Weights for Protecting Neural Networks against Bit-Flip Attacks</div>
+            <div class="pub-authors"><strong>H. Rahaman</strong>, D. Lobo, M. R. Ferdous, S. Bhunia</div>
+            <div class="pub-venue">arXiv:2611.02042</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2611.02042" target="_blank" rel="noopener">arXiv</a>
+            </div>
+          </div>
+        </li>
+
+        <li class="pub">
+          <div class="pub-year">2026</div>
+          <div class="pub-content">
+            <div class="pub-title">LEAN: Loss-Engineered Modulation of the Model Weight-Sensitivity Distribution for Efficient, Error-Tolerant Neural Networks</div>
+            <div class="pub-authors"><strong>H. Rahaman</strong>, S. Bhunia</div>
+            <div class="pub-venue">arXiv:2610.28872</div>
+            <div class="pub-links">
+              <a href="https://arxiv.org/abs/2610.28872" target="_blank" rel="noopener">arXiv</a>
+            </div>
           </div>
         </li>
 

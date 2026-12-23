@@ -1,4 +1,4 @@
-/* Paper scenes for habiburiit.github.io: SAMURAI, BARE-AI, WINGS, DASH, SANAI, LEAN.
+/* Paper scenes for habiburiit.github.io: SAMURAI, BARE-AI, WINGS, DASH, E3-CODE, SANAI, LEAN.
    Concept illustrations. Result numbers come from the papers and the website text.
    Plain canvas, no libraries. ai-anim.js and aispy-agent.js are not changed. */
 (function () {
@@ -29,15 +29,17 @@
   function bolt(x0, y0, x1, y1, col, w) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x0, y0); for (var i = 1; i < 7; i++) ctx.lineTo(mix(x0, x1, i / 7) + (REDUCED ? (i % 2 ? 5 : -5) : Math.sin(t * 31 + i * 2.3) * 7), mix(y0, y1, i / 7) + (i % 2 ? 6 : -6)); ctx.lineTo(x1, y1); ctx.stroke(); }
   function meter(x, y, w, v, col, lab, val) { txt(lab, x, y - 7, 12, TX); txt(val, x + w, y - 7, 13, col, 'right', 800, MONO); box(x, y, w, 11, 5.5, 'rgba(255,255,255,.09)'); box(x, y, Math.max(11, w * cl(v)), 11, 5.5, col); }
 
-  /* small landscape used as "the input image"; n = visible noise 0..1 */
-  function pic(x, y, s, n) {
-    ctx.save(); ctx.beginPath(); ctx.rect(x, y, s, s); ctx.clip();
-    ctx.fillStyle = '#8cc4f2'; ctx.fillRect(x, y, s, s); dot(x + s * 0.74, y + s * 0.26, s * 0.12, '#ffe08a');
-    poly([x, y + s * 0.8, x + s * 0.34, y + s * 0.34, x + s * 0.7, y + s * 0.8], '#4b6fa8'); poly([x + s * 0.4, y + s * 0.8, x + s * 0.72, y + s * 0.46, x + s * 1.1, y + s * 0.8], '#38568a');
-    ctx.fillStyle = '#4f9d69'; ctx.fillRect(x, y + s * 0.74, s, s * 0.26);
+  /* ImageNet photos and attack outputs cut from the DASH paper figure (images/DASH.png).
+     which: 0 iguana, 1 iguana after DASH, 2 church, 3 church after DASH; n = drawn noise 0..1 */
+  var photo = new Image(); photo.onload = function () { window.dispatchEvent(new Event('resize')); }; photo.src = window.SCENE_PHOTOS || 'images/SCENE_PHOTOS.jpg';
+  function pic(x, y, s, n, which) {
+    ctx.save(); ctx.beginPath(); ctx.rect(x, y, s, s); ctx.clip(); ctx.fillStyle = '#33507f'; ctx.fillRect(x, y, s, s);
+    if (photo.complete && photo.naturalWidth) ctx.drawImage(photo, (which || 0) * 180 + 1, 1, 178, 178, x, y, s, s);
     if (n > 0) { var g = 9, c = s / g; for (var i = 0; i < g * g; i++) if (rnd(i * 3.7) > 0.58) { ctx.fillStyle = 'rgba(243,111,33,' + (n * (0.35 + 0.6 * rnd(i))) + ')'; ctx.fillRect(x + (i % g) * c, y + Math.floor(i / g) * c, c, c); } }
     ctx.restore(); box(x, y, s, s, 3, null, 'rgba(255,255,255,.7)', 1.4);
   }
+  /* zoomed detail: 0 AdvAD, 1 DASH (iguana), 2 DiffAttack, 3 DASH (church) */
+  function zoom(x, y, s, i, col) { if (photo.complete && photo.naturalWidth) ctx.drawImage(photo, i * 102 + 1, 181, 100, 100, x, y, s, s); box(x, y, s, s, 3, null, col, 2); }
 
   /* ---------- characters. (x, y) = feet, about 135 tall at k = 1 ---------- */
   function body(x, y, k, o) {
@@ -93,7 +95,7 @@
     body(x, y, k, { walk: o.run, legs: '#1c2a4a', shade: '#c4490d', coat: OR, hem: 40, front: [27, -78, 36, -92], back: o.run ? [-24, -70, -28, -54] : null,
       chest: function () { box(-10, -80, 20, 15, 2, '#fff'); txt('D', 0, -68, 12, '#c4490d', 'center', 800); limb([-20, -44, 20, -44], 3, '#fff'); },
       head: function () { poly([-14, -100, -15, -114, -4, -121, 12, -118, 13, -109, 0, -111], '#2a1c14'); limb([-14, -110, 13, -110], 4, '#fff'); if (o.run) limb([-14, -110, -28, -114 + wob(12, 3)], 3, '#fff'); },
-      tool: function (X, Y) { if (o.tile) { ctx.save(); ctx.scale(1, 1); pic(X - 8, Y - 30, 28, 0.25); ctx.restore(); } } });
+      tool: function (X, Y) { if (o.tile) { ctx.save(); ctx.scale(1, 1); pic(X - 8, Y - 32, 32, 0.2, o.img); ctx.restore(); } } });
   }
   function keeper(x, y, k, glow) {
     body(x, y, k, { legs: '#3a2350', shade: '#4d2f70', coat: '#68409a', hem: 10, front: [26, -90, 32, -112],
@@ -105,6 +107,13 @@
     body(x, y, k, { dir: -1, walk: o.walk, legs: '#1c2a4a', shade: '#1b7d5a', coat: '#25a577', hem: 38, front: o.push ? [28, -78, 42, -76] : [22, -62, 28, -76], back: o.push ? [10, -66, 40, -62] : null,
       chest: function () { limb([-16, -84, -19, -42], 3, '#fff'); limb([0, -88, 3, -68], 1.8, '#fff'); dot(3, -66, 4, GD); },
       head: function () { ctx.fillStyle = '#17634a'; ctx.beginPath(); ctx.arc(0, -107, 14.5, Math.PI, 0); ctx.fill(); limb([8, -107, 24, -106], 4, '#17634a'); } });
+  }
+
+  function tailor(x, y, k, o) {
+    body(x, y, k, { dir: o.dir, walk: o.walk, legs: '#26324f', shade: '#1f7f8c', coat: '#2aa3b3', hem: 32, front: o.sew ? [27, -92, 34, -112] : [24, -70, 32, -80],
+      chest: function () { poly([-13, -76, 13, -76, 16, -34, -16, -34], '#f3ead7'); limb([-10, -88, -7, -76], 2.4, '#f3ead7'); limb([10, -88, 7, -76], 2.4, '#f3ead7'); limb([-16, -88, -11, -58, -13, -44], 3, GD); box(-7, -56, 14, 11, 2, '#dccfb4'); },
+      head: function () { poly([-14, -100, -15, -114, -5, -121, 11, -119, 14, -110, 2, -112], '#8a8f9c'); ctx.strokeStyle = '#1a2338'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(2.5, -104, 4, 0, 6.2832); ctx.stroke(); ctx.beginPath(); ctx.arc(10.5, -104, 3.6, 0, 6.2832); ctx.stroke(); },
+      tool: function (X, Y) { limb([X - 3, Y + 8, X + 6, Y - 22], 2.6, '#eef4ff'); dot(X + 6, Y - 22, o.sew ? 4 + wob(12, 1) : 2, GD); } });
   }
 
   /* ---------- shared panels ---------- */
@@ -136,16 +145,16 @@
       ctx.strokeStyle = 'rgba(255,255,255,.3)'; ctx.lineWidth = 1.4; for (i = 0; i < n; i++) { ctx.beginPath(); ctx.moveTo(X[i], ay + ah); ctx.lineTo(X[i], ty); ctx.stroke(); if (k.ph === 2) dot(X[i], mix(ay + ah, ty, (t * 1.5 + i * 0.2) % 1), 3, adv ? OR : BL); }
       box(tx, ty, tw, sl ? 40 : 50, 9, '#0a1530', dec ? col : 'rgba(255,255,255,.35)', dec ? 2.4 : 1.2); txt('TANTO ENGINE', tx + 12, ty + (sl ? 16 : 20), sl ? 10.5 : 12, MU, 'left', 700, MONO); txt(dec ? (adv ? 'attack detected' : 'clean') : k.ph >= 2 ? 'reading counters' : 'waiting', tx + 12, ty + (sl ? 32 : 39), sl ? 13 : 16, dec ? col : TX, 'left', 800);
       /* input flies in */
-      if (k.ph === 0) { var z = ez(q[0] * 1.15), s0 = sl ? 34 : 46; pic(mix(P[0] + (sl ? 90 : 30), X[0] - s0 / 2, z) - (sl ? 0 : 0), mix(P[1] - (sl ? 46 : 140), top + hgt / 2 - s0 / 2, z), s0, adv ? 0.5 : 0); }
+      if (k.ph === 0) { var z = ez(q[0] * 1.15), s0 = sl ? 44 : 70; pic(mix(P[0] + (sl ? 90 : 30), X[0] - s0 / 2, z) - (sl ? 0 : 0), mix(P[1] - (sl ? 46 : 140), top + hgt / 2 - s0 / 2, z), s0, adv ? 0.45 : 0, adv ? 0 : 2); }
       /* guard at the exit */
       var gx = b[0] + b[2] - (sl ? 62 : 84), fy = b[1] + b[3] - (sl ? 14 : 28), gk = sl ? 0.88 : 1.22, sp = adv && k.ph === 3 ? cl((q[3] - 0.32) / 0.14) : -1, bow = !adv && k.ph === 3 ? Math.sin(cl(q[3] / 0.7) * 3.14) : 0;
       ctx.fillStyle = 'rgba(127,176,255,.16)'; ctx.fillRect(gx - (sl ? 52 : 76), fy, sl ? 106 : 150, 3);
       samurai(gx, fy, gk, { slash: adv && k.ph === 3 ? Math.max(0, sp) : -1, bow: bow });
       txt('SAMURAI', gx, b[1] + (sl ? 62 : 90), sl ? 12 : 15, '#fff', 'center', 800); if (!sl) txt('guards the output', gx, b[1] + 108, 12, MU, 'center', 600);
       if (k.ph === 3) {
-        var o = sl ? 26 : 36, u = ez(q[3] / 0.32), hitX = gx - (sl ? 46 : 74), oy = fy - (sl ? 44 : 62), ox = mix(X[3] + 10, hitX, u), oY = mix(top + hgt / 2, oy, u);
+        var o = sl ? 30 : 46, u = ez(q[3] / 0.32), hitX = gx - (sl ? 46 : 74), oy = fy - (sl ? 44 : 62), ox = mix(X[3] + 10, hitX, u), oY = mix(top + hgt / 2, oy, u);
         if (!adv) { var u2 = ez((q[3] - 0.35) / 0.5); ox = mix(ox, b[0] + b[2] + 4, u2); ctx.globalAlpha = 1 - cl((q[3] - 0.75) * 5); box(ox - o / 2, oY - o / 2 - u2 * 26, o, o, 6, '#123d2c', GR, 2); txt('ok', ox, oY + 5 - u2 * 26, 13, GR, 'center', 800); ctx.globalAlpha = 1; }
-        else { var cut = cl((q[3] - 0.42) / 0.4); ctx.globalAlpha = 1 - cut * 0.85; [-1, 1].forEach(function (d) { ctx.save(); ctx.translate(ox + d * cut * 18, oY + cut * cut * 40); ctx.rotate(d * cut * 0.7); ctx.beginPath(); ctx.moveTo(-o, d * o * 0.0 - o * 0.35); ctx.lineTo(o, o * 0.35); ctx.lineTo(o, d * -o); ctx.lineTo(-o, d * -o); ctx.closePath(); ctx.clip(); pic(-o / 2, -o / 2, o, 0.6); ctx.restore(); }); ctx.globalAlpha = 1; if (cut > 0 && cut < 0.5) limb([ox - o, oY - o * 0.5, ox + o, oY + o * 0.5], 4, '#fff'); }
+        else { var cut = cl((q[3] - 0.42) / 0.4); ctx.globalAlpha = 1 - cut * 0.85; [-1, 1].forEach(function (d) { ctx.save(); ctx.translate(ox + d * cut * 18, oY + cut * cut * 40); ctx.rotate(d * cut * 0.7); ctx.beginPath(); ctx.moveTo(-o, d * o * 0.0 - o * 0.35); ctx.lineTo(o, o * 0.35); ctx.lineTo(o, d * -o); ctx.lineTo(-o, d * -o); ctx.closePath(); ctx.clip(); pic(-o / 2, -o / 2, o, 0.45, 0); ctx.restore(); }); ctx.globalAlpha = 1; if (cut > 0 && cut < 0.5) limb([ox - o, oY - o * 0.5, ox + o, oY + o * 0.5], 4, '#fff'); }
       }
       /* effect: trace */
       var c = k.c, cx = c[0] + 16, cw = c[2] - 32, gy = c[1] + (sl ? 44 : 60), gh = sl ? 62 : 120, thr = 0.62; panel(c, 'APC TRACE SEEN BY TANTO', dec, col);
@@ -234,18 +243,20 @@
     cap: function (p) { return ['Each base attack proposes its own version of the image.', 'DASH learns how much weight to give each proposal.', 'The blend runs to the next stage and is improved again.', 'The model is fooled and the image still looks the same.'][p]; },
     draw: function (k) {
       var b = k.b, a = k.a, sl = k.slim, q = k.q, i, j, D = DS[k.v], ps = sl ? 88 : 128;
-      side(k, 'IMAGE', k.ph === 3 ? 'looks the same' : 'original', k.ph === 3 ? OR : BL); var ix = sl ? a[0] + 18 : a[0] + 46, iy = sl ? a[1] + 28 : a[1] + 84; pic(ix, iy, ps, k.ph === 3 ? 0.07 * ez(q[3] * 2) : 0);
-      var fooled = k.ph === 3 && q[3] > 0.3; if (sl) { txt('robust model says:', a[0] + 128, a[1] + 94, 12, MU, 'left', 600); txt(fooled ? 'something else' : 'mountain', a[0] + 128, a[1] + 114, 16, fooled ? RD : GR, 'left', 800); } else { txt('robust model says', a[0] + 110, iy + ps + 40, 13, MU, 'center', 600); txt(fooled ? 'something else' : 'mountain', a[0] + 110, iy + ps + 66, 20, fooled ? RD : GR, 'center', 800); }
+      side(k, 'IMAGENET PHOTO', k.ph === 3 ? 'looks the same' : 'original', k.ph === 3 ? OR : BL); var ix = sl ? a[0] + 18 : a[0] + 46, iy = sl ? a[1] + 28 : a[1] + 84; pic(ix, iy, ps, 0, k.v * 2 + (k.ph === 3 && q[3] > 0.3 ? 1 : 0));
+      var fooled = k.ph === 3 && q[3] > 0.3; if (sl) { txt('robust model says:', a[0] + 128, a[1] + 94, 12, MU, 'left', 600); txt(fooled ? 'something else' : (k.v ? 'church' : 'iguana'), a[0] + 128, a[1] + 114, 16, fooled ? RD : GR, 'left', 800); } else { txt('robust model says', a[0] + 110, iy + ps + 40, 13, MU, 'center', 600); txt(fooled ? 'something else' : (k.v ? 'church' : 'iguana'), a[0] + 110, iy + ps + 66, 20, fooled ? RD : GR, 'center', 800); }
+      if (fooled) { var zs = sl ? 52 : 70, zx = sl ? [a[0] + 292, a[0] + 292] : [a[0] + 34, a[0] + 116], zy = sl ? [a[1] + 14, a[1] + 84] : [a[1] + 290, a[1] + 290];
+        zoom(zx[0], zy[0], zs, k.v * 2, BL); zoom(zx[1], zy[1], zs, k.v * 2 + 1, OR); txt(D[0], zx[0] + zs / 2, zy[0] + zs + 12, 11, BL, 'center', 700); txt('DASH', zx[1] + zs / 2, zy[1] + zs + 12, 11, OR, 'center', 700); }
       room(b, 'DASH: THREE ATTACK STAGES', sl ? '' : 'meta-attack');
       var names = ['FGSM', 'PGD', 'CW', 'FAB', 'MI-FGSM'], fin = [[0.12, 0.62, 0.92, 0.3, 0.5], [0.08, 0.4, 0.78, 0.7, 0.26], [0.05, 0.24, 0.95, 0.52, 0.16]], sw = (b[2] - 32 - 20) / 3, top = b[1] + (sl ? 36 : 40), sh = sl ? 142 : 196, sp = [k.ph === 0 ? 0 : ez(q[1] * 1.3), ez(q[2] * 2.4 - 0.35), ez(q[2] * 2.4 - 1.35)], run = k.ph === 2;
       for (i = 0; i < 3; i++) {
         var x = b[0] + 16 + i * (sw + 10), act = i === 0 ? q[0] > 0 : sp[i] > 0; box(x, top, sw, sh, 9, act ? 'rgba(243,111,33,.09)' : 'rgba(255,255,255,.03)', act ? OR : 'rgba(255,255,255,.18)', act ? 1.8 : 1); txt('Stage ' + (i + 1), x + 9, top + 17, sl ? 12 : 13, act ? '#fff' : MU, 'left', 800);
         for (j = 0; j < 5; j++) { var yy = top + (sl ? 30 : 34) + j * (sl ? 17 : 21), sH = i === 0 ? cl(q[0] * 5 - j * 0.6) : act ? 1 : 0.25, v = mix(0.45, fin[i][j], sp[i]), lw = sl ? 0 : 58; ctx.globalAlpha = 0.25 + 0.75 * sH; txt(sl && j === 4 ? 'MI' : names[j], x + 9, yy + 9, 11, TX, 'left', 600); var bx = x + (sl ? 44 : 9 + lw), bwid = sw - (sl ? 52 : 18 + lw); box(bx, yy + 1, bwid, 9, 4, 'rgba(255,255,255,.1)'); box(bx, yy + 1, bwid * v * sH, 9, 4, j === 2 ? OR : BL); ctx.globalAlpha = 1; }
-        var ts = sl ? 24 : 40; if (sp[i] > 0.25) { ctx.globalAlpha = cl(sp[i] * 2 - 0.5); pic(x + sw / 2 - ts / 2, top + sh - ts - (sl ? 4 : 10), ts, [0.55, 0.3, 0.12][i]); ctx.globalAlpha = 1; } else if (!sl) txt(i ? '' : 'softmax weights', x + sw / 2, top + sh - 24, 12, MU, 'center', 600);
+        var ts = sl ? 26 : 46; if (sp[i] > 0.25) { ctx.globalAlpha = cl(sp[i] * 2 - 0.5); pic(x + sw / 2 - ts / 2, top + sh - ts - (sl ? 4 : 10), ts, [0.45, 0.22, 0][i], k.v * 2); ctx.globalAlpha = 1; } else if (!sl) txt(i ? '' : 'softmax weights', x + sw / 2, top + sh - 24, 12, MU, 'center', 600);
       }
       var c0 = b[0] + 16 + sw / 2, fy = b[1] + b[3] - (sl ? 8 : 16), mk = sl ? 0.58 : 0.92, z = k.ph < 2 ? 0 : k.ph === 3 ? 2 : ez(q[2] * 2.4) + ez(q[2] * 2.4 - 1.05), mv = run && ((q[2] < 0.42) || (q[2] > 0.44 && q[2] < 0.86)), rx = c0 + z * (sw + 10) - (sl ? 14 : 18);
       ctx.fillStyle = 'rgba(243,111,33,.4)'; ctx.fillRect(b[0] + 16, fy, b[2] - 32, 3); if (mv) for (i = 0; i < 3; i++) limb([rx - 34 * mk - i * 7, fy - 40 * mk - i * 18 * mk, rx - 62 * mk - i * 7, fy - 40 * mk - i * 18 * mk], 2.4, 'rgba(255,255,255,.35)');
-      runner(rx, fy, mk, { run: mv, tile: k.ph >= 1 });
+      runner(rx, fy, mk, { run: mv, tile: k.ph >= 1, img: k.v * 2 });
       /* effect */
       var c = k.c, X = c[0] + 16, W = c[2] - 32, p = ez(q[3] * 2.4), rv = p > 0.98; panel(c, sl ? 'CIFAR-100, robust model' : 'RESULT ON CIFAR-100', k.ph === 3, OR); if (!sl) { txt('DASH vs ' + D[0], X, c[1] + 54, 19, '#fff', 'left', 800); txt('against a robust model', X, c[1] + 74, 12.5, MU, 'left', 600); }
       if (sl) { var h = (W - 16) / 2; txt('Attack success', X, c[1] + 46, 12.5, OR, 'left', 800); txt('Looks alike (SSIM)', X + h + 16, c[1] + 46, 12.5, GR, 'left', 800); meter(X, c[1] + 78, h, 0.9977 * p, OR, 'DASH', rv ? '99.8%' : 'running'); meter(X, c[1] + 118, h, D[1] / 100, BL, D[0], pct(D[1])); meter(X + h + 16, c[1] + 78, h, 0.9443 * p, GR, 'DASH', rv ? '94.4' : 'running'); meter(X + h + 16, c[1] + 118, h, D[2] / 100, BL, D[0], D[2].toFixed(1)); txt('CVPR 2026', X + W, c[1] + 24, 12, GD, 'right', 800); }
@@ -317,6 +328,49 @@
       var c = k.c, X = c[0] + 16, W = c[2] - 32, p = ez(q[2] * 0.5 + q[3] * 1.4), done = k.ph === 3 && p > 0.95; panel(c, 'EFFECT', done, GR); txt(D[0], X, c[1] + (sl ? 46 : 58), sl ? 15 : 18, '#fff', 'left', 800); txt(D[1], X, c[1] + (sl ? 64 : 82), 12.5, MU, 'left', 600);
       meter(X, c[1] + (sl ? 94 : 140), W, D[3], BL, D[2], D[4]); meter(X, c[1] + (sl ? 130 : 196), W, mix(D[3], D[6], p), p > 0.95 ? GR : OR, D[5], done ? D[7] : k.ph < 2 ? 'before training' : 'training');
       if (!sl) { txt('Result', X, c[1] + 258, 12, done ? MU : 'rgba(0,0,0,0)', 'left', 700); if (done) { var ws = D[8].split(', '), y = c[1] + 282; if (ws.length < 2 && D[8].length > 30) ws = [D[8].slice(0, D[8].indexOf(' at ')), D[8].slice(D[8].indexOf(' at ') + 1)]; ws.forEach(function (e, n) { txt(e, X, y + n * 22, 15, n ? TX : GR, 'left', 800); }); } }
+    }
+  };
+
+  /* ---------- 7. E3-CODE: accuracy (%) at 6% burst error rate, Table 2 of the paper ---------- */
+  var E3 = [
+    ['ResNet-50', 'ImageNet', 76.1, 0.4, 65.1, 70.0, 74.7],
+    ['MobileNet-V2', 'ImageNet', 71.5, 0.0, 20.9, 36.9, 65.5],
+    ['ResNet-18', 'CIFAR-10', 82.0, 0.05, 77.5, 78.8, 81.3]
+  ];
+  S.e3code = {
+    ph: ['Plan', 'Embed', 'Burst', 'Correct'], vars: ['ResNet-50', 'MobileNet-V2', 'ResNet-18'],
+    cap: function (p) { return ['An optimizer picks the best places for parity across the whole weight.', 'The parity is stitched into the weights, so no extra memory is used.', 'A burst error corrupts many neighboring bits at once.', 'The embedded parity repairs the bits, so far more accuracy is kept.'][p]; },
+    draw: function (k) {
+      var b = k.b, a = k.a, sl = k.slim, q = k.q, D = E3[k.v], R = 6, i, r, c, storm = k.ph === 2, cx = sl ? a[0] + 62 : a[0] + 110, cy = sl ? a[1] + 58 : a[1] + 150, f = sl ? 0.62 : 1;
+      /* storm cloud: burst errors come from the environment, not from an attacker */
+      side(k, 'BURST ERROR', storm ? 'hits nearby bits' : 'noise in memory', storm ? RD : BL);
+      if (storm) dot(cx, cy, 78 * f, 'rgba(255,90,77,.13)'); var cc = storm ? '#7687a8' : '#465575'; oval(cx - 34 * f, cy + 6 * f, 34 * f, 25 * f, cc); oval(cx + 36 * f, cy + 7 * f, 34 * f, 24 * f, cc); oval(cx, cy - 13 * f, 38 * f, 33 * f, cc); box(cx - 58 * f, cy + 3 * f, 118 * f, 28 * f, 14 * f, cc);
+      poly([cx + 6 * f, cy + 36 * f, cx - 15 * f, cy + 70 * f, cx - 2 * f, cy + 70 * f, cx - 11 * f, cy + 98 * f, cx + 18 * f, cy + 60 * f, cx + 4 * f, cy + 60 * f, cx + 17 * f, cy + 36 * f], storm ? GD : '#33415f');
+      if (!sl) { txt('Edge devices see bursts', cx, cy + 140, 13, TX, 'center', 700); txt('that corrupt stored weights.', cx, cy + 160, 12.5, MU, 'center', 600); } else { txt('edge devices see bursts that', a[0] + 128, a[1] + 94, 12, MU, 'left', 600); txt('corrupt stored weights', a[0] + 128, a[1] + 110, 12, MU, 'left', 600); }
+      room(b, 'WEIGHT MEMORY', sl ? 'no extra memory' : 'zero memory overhead');
+      var cs = sl ? 19.5 : 28, gap = sl ? 10 : 14, x0 = b[0] + (b[2] - 16 * cs - gap) / 2, top = b[1] + (sl ? 56 : 74), run = [[2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [3, 3], [3, 4], [3, 5]], par = [];
+      for (r = 0; r < R; r++) for (i = 0; i < 2; i++) { par.push([r, i * 8 + Math.floor(rnd(r * 13 + i * 5 + 2) * 4)]); par.push([r, i * 8 + 4 + Math.floor(rnd(r * 7 + i * 11 + 4) * 4)]); }
+      function X(c) { return x0 + c * cs + (c > 7 ? gap : 0); } function Y(r) { return top + r * cs; }
+      txt('weight 1', X(0), top - 10, sl ? 12 : 14, BL, 'left', 800); txt('weight 2', X(8), top - 10, sl ? 12 : 14, BL, 'left', 800);
+      for (r = 0; r < R; r++) for (c = 0; c < 16; c++) {
+        var pi = par.findIndex(function (e) { return e[0] === r && e[1] === c; }), bi = run.findIndex(function (e) { return e[0] === r && e[1] === c; }), plan = pi >= 0 && q[0] * 26 > pi + 1, sewn = pi >= 0 && q[1] * 27 > pi + 1, hit = bi >= 0 && q[2] > 0.25 + bi * 0.03, fix = bi >= 0 && q[3] > 0.2 + bi * 0.05, bit = rnd(r * 31 + c * 7) > 0.5 ? 1 : 0; if (hit && !fix) bit = 1 - bit;
+        box(X(c), Y(r), cs - 2, cs - 2, 3, fix ? '#12513a' : hit ? '#6b1f22' : sewn ? '#5a451a' : '#152c5a', fix ? GR : hit ? RD : plan || sewn ? GD : 'rgba(255,255,255,.13)', hit || fix || plan ? 1.8 : 1); txt(String(bit), X(c) + cs / 2 - 1, Y(r) + cs * 0.67, sl ? 11 : 14, sewn && !hit ? GD : hit || fix ? '#fff' : TX, 'center', 700, MONO);
+      }
+      var gb = top + R * cs + (sl ? 12 : 18); box(x0, gb - 8, 9, 9, 2, '#5a451a', GD, 1.4); txt(k.ph === 0 ? 'planned parity place' : 'parity bit', x0 + 15, gb, sl ? 11 : 12.5, GD, 'left', 700); txt(sl ? 'all bit positions' : 'not only the last bits: all positions are used', X(15) + cs - 2, gb, sl ? 11 : 12.5, MU, 'right', 600);
+      if (storm && q[2] > 0.12 && q[2] < 0.75) { bolt(cx + 6 * f, cy + 60 * f, X(4) + cs / 2, Y(2) + cs / 2, GD, 3.4); }
+      /* the tailor and the thread */
+      var mk = sl ? 0.54 : 0.74, fy = b[1] + b[3] - (sl ? 5 : 10), n = Math.min(par.length - 1, Math.max(0, Math.floor(q[1] * 27) - 1)), tg = k.ph === 0 ? X(1) : k.ph === 1 ? X(par[n][1]) : X(6), lo = b[0] + 40, hi = b[0] + b[2] - (sl ? 60 : 90); tg = Math.max(lo, Math.min(hi, tg - 20 * mk)); k.m.x = k.m.x === undefined || REDUCED ? tg : k.m.x + (tg - k.m.x) * Math.min(1, k.dt * 4);
+      if (k.ph === 1 && q[1] < 0.97) { ctx.strokeStyle = GD; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(k.m.x + 40 * mk, fy - 134 * mk); for (i = n; i >= Math.max(0, n - 3); i--) ctx.lineTo(X(par[i][1]) + cs / 2, Y(par[i][0]) + cs / 2); ctx.stroke(); }
+      if (k.ph === 3 && q[3] > 0.1 && q[3] < 0.8) for (i = 0; i < 6; i++) { var u = (q[3] * 2.4 + i / 6) % 1, pp = par[4 + i * 2], tt = run[i]; dot(mix(X(pp[1]), X(tt[1]), u) + cs / 2, mix(Y(pp[0]), Y(tt[0]), u) + cs / 2, sl ? 3 : 4, GD); }
+      tailor(k.m.x, fy, mk, { sew: k.ph === 1 || k.ph === 3, walk: Math.abs(tg - k.m.x) > 14 }); var right = k.m.x < b[0] + b[2] * 0.55, nx = right ? k.m.x + 56 * mk + 6 : k.m.x - 34 * mk - 6; txt('E\u00B3-CODE', nx, fy - (sl ? 24 : 40), sl ? 13 : 16, '#fff', right ? 'left' : 'right', 800); txt('stitches parity in', nx, fy - (sl ? 10 : 20), sl ? 11 : 12.5, MU, right ? 'left' : 'right', 600);
+      /* effect */
+      var C = k.c, x = C[0] + 16, W = C[2] - 32, p = ez((q[3] - 0.15) / 0.6), rv = p > 0.97, show = k.ph === 3; panel(C, sl ? D[0] + ', ' + D[1] : 'ACCURACY AT 6% BURST ERRORS', rv, GR);
+      if (!sl) { txt(D[0] + ', ' + D[1], x, C[1] + 56, 17, '#fff', 'left', 800); txt('no errors: ' + pct(D[2]), x, C[1] + 78, 12.5, MU, 'left', 600); }
+      var L4 = [['Weight nulling', D[3], RD], ['Value-aware parity', D[4], BL], ['E\u00B3-CODE', D[5], GR], ['E\u00B3-CODE-H (hybrid)', D[6], GD]];
+      if (!show) txt(k.ph === 2 ? 'burst in progress' : 'waiting for the burst', x, C[1] + (sl ? 84 : 150), 14, MU, 'left', 600);
+      else L4.forEach(function (e, i) { var w = sl ? (W - 16) / 2 : W, xx = sl ? x + (i % 2) * (w + 16) : x, yy = sl ? C[1] + 62 + Math.floor(i / 2) * 44 : C[1] + 122 + i * 46; meter(xx, yy, w, e[1] / 100 * p, e[2], sl && i === 3 ? 'E\u00B3-CODE-H' : e[0], rv ? (e[1] === 0.05 ? '0.05%' : pct(e[1])) : ''); });
+      if (sl) { txt('at 6% burst errors', x + W, C[1] + 24, 11, MU, 'right', 600); txt('E\u00B3-CODE adds no memory. Hybrid adds < 2%.', x, C[1] + 144, 11.5, TX, 'left', 700); }
+      else { txt('E\u00B3-CODE: no extra memory', x, C[1] + 316, 13, GR, 'left', 800); txt('Hybrid: less than 2% extra', x, C[1] + 338, 13, GD, 'left', 800); }
     }
   };
 
